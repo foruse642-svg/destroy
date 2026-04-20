@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#87cefa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:900px;
+    height:520px;
+    background:#8fd3ff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+    overflow:hidden;
+}
+
+.page{
+    display:none;
+    width:100%;
+    height:100%;
+}
+
+.active{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left{
+    width:40%;
+    position:relative;
+}
+
+.photo-frame{
+    width:260px;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    transform:rotate(-3deg);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.photo-frame img{
+    width:100%;
+    border-radius:10px;
+}
+
+.ribbon{
+    position:absolute;
+    top:-25px;
+    font-size:50px;
+}
+
+.teddy{
+    position:absolute;
+    bottom:-50px;
+    left:-30px;
+    width:100px;
+}
+
+.right{
+    width:45%;
+    text-align:center;
+    color:white;
+}
+
+.title{
+    font-size:28px;
+    margin-bottom:20px;
+    font-family:'Pacifico',cursive;
+}
+
+.passcode{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.box{
+    width:45px;
+    height:45px;
+    border:2px solid white;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    background:rgba(255,255,255,0.2);
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,70px);
+    gap:15px;
+    justify-content:center;
+}
+
+button{
+    width:70px;
+    height:70px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.surprise-page{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    height:100%;
+}
+
+.surprise-page h1{
+    font-family:'Pacifico',cursive;
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.next-btn{
+    margin-top:30px;
+    width:220px;
+    height:55px;
+    border-radius:30px;
+    font-size:18px;
+}
+
+.para{
+    color: black;
+    font-size: larger;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- PASSWORD PAGE -->
+    <div class="page active" id="page1">
+        <div class="left">
+            <div class="photo-frame">
+                <img src="hello.jpg" alt="photo">
+            </div>
+            <div class="ribbon">🎀</div>
+            <img class="teddy" src="">
+        </div>
+
+        <div class="right">
+            <div class="title">Enter passcode 💙</div>
+
+            <div class="passcode">
+                <div class="box" id="b1"></div>
+                <div class="box" id="b2"></div>
+                <div class="box" id="b3"></div>
+                <div class="box" id="b4"></div>
+            </div>
+
+            <div class="keypad">
+                <button onclick="addNumber(1)">1</button>
+                <button onclick="addNumber(2)">2</button>
+                <button onclick="addNumber(3)">3</button>
+                <button onclick="addNumber(4)">4</button>
+                <button onclick="addNumber(5)">5</button>
+                <button onclick="addNumber(6)">6</button>
+                <button onclick="addNumber(7)">7</button>
+                <button onclick="addNumber(8)">8</button>
+                <button onclick="addNumber(9)">9</button>
+                <button>*</button>
+                <button onclick="addNumber(0)">0</button>
+                <button>#</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SURPRISE PAGE 1 -->
+    <div class="surprise-page" id="page2">
+        <h1>Happy Birthday 💙</h1>
+        <p>You are the cutest person ever ✨</p>
+        <button class="next-btn" onclick="nextPage(3)">Next Surprise 🎁</button>
+    </div>
+
+    <!-- SURPRISE PAGE 2 -->
+    <div class="surprise-page" id="page3">
+        <h1>For You 🧸</h1>
+        <p>May your smile always stay forever 💖</p>
+        <button class="next-btn" onclick="nextPage(4)">One More 🎂</button>
+    </div>
+
+    <!-- FINAL PAGE -->
+    <div class="surprise-page" id="page4">
+        <h1>I Love You 💙</h1>
+        <p class="para">Have the best birthday ever 🎂🎉.मम्मी, आज तपाईंको जन्मदिन आयो 🎂💖
+घरभरि माया र खुशी छायो 😊
+तपाईं बिना त घर सुनसान,
+जस्तो चिया बिना बिहान ☕😄
+तपाईं मेरो angel, मेरो shine,
+तपाईं संगै मेरो world is fine ✨
+तपाईंको माया सधैं साथ रहोस्,
+जीवनभरि खुशीले बाटो सजाओस् 💕
+सधैं हाँसिरहनु, सधैं रमाउनू,
+मम्मी, सधैं मेरो साथमा रहनू 💗
+Happy Birthday मम्मी, my everything you are,
+तपाईं मेरो life को brightest star ⭐💖</p>
+        <button class="next-btn" onclick="goBack()">Back</button>
+    </div>
+
+</div>
+
+<script>
+let code = "";
+let password = "1422";
+
+function addNumber(num){
+    if(code.length < 4){
+        code += num;
+        document.getElementById("b" + code.length).innerHTML = "•";
+    }
+
+    if(code.length === 4){
+        setTimeout(() => {
+            if(code === password){
+                document.getElementById("page1").style.display = "none";
+                document.getElementById("page2").style.display = "flex";
+            } else {
+                alert("Wrong passcode 💔");
+            }
+
+            code = "";
+
+            for(let i=1; i<=4; i++){
+                document.getElementById("b" + i).innerHTML = "";
+            }
+        }, 300);
+    }
+}
+
+function nextPage(pageNumber){
+    document.querySelectorAll(".surprise-page").forEach(page => {
+        page.style.display = "none";
+    });
+
+    document.getElementById("page" + pageNumber).style.display = "flex";
+}
+
+function goBack(){
+    document.querySelectorAll(".surprise-page").forEach(page => {
+        page.style.display = "none";
+    });
+
+    document.getElementById("page1").style.display = "flex";
+
+    for(let i=1; i<=4; i++){
+        document.getElementById("b" + i).innerHTML = "";
+    }
+
+    code = "";
+}
+</script>
+
+</body>
+</html>
